@@ -1,0 +1,54 @@
+Summary of Results (Parts a, b, c, d, e)
+----------------------------------------
+
+(a) Read Stock Prices
+
+- Successfully read 3 stock price files:
+  - HistoricalData_MSFT.csv
+  - HistoricalData_NVDA.csv
+  - HistoricalData_TSLA.csv
+
+- Sampled and loaded daily adjusted closing prices into Spark.
+
+
+(b) Read Market Factors
+
+- Successfully read 3 factor files:
+  - S&P_500.csv
+  - Nasdaq_100.csv
+  - Dow_Jones.csv
+
+- Factors successfully parsed and loaded into Spark.
+
+
+(c) Portfolio VaR and CVaR (5% confidence, two-week returns)
+
+- Portfolio VaR (5%): -0.0491
+- Portfolio CVaR (5%): -0.0679
+
+
+(d) Individual Stock VaR and CVaR (5% confidence, two-week returns)
+
+Stock   VaR (5%)    CVaR (5%)    Interpretation
+----------------------------------------------------
+MSFT    -0.0382     -0.0504      Safest: lower risk
+NVDA    -0.0671     -0.0951      Medium risk
+TSLA    -0.0837     -0.1152      Riskiest: highest risk
+
+
+Conclusion for (a)-(d):
+
+- MSFT (Microsoft) appears to be the safest stock in this portfolio with the lowest downside risk.
+- TSLA (Tesla) has the highest downside risk and is the riskiest investment based on historical two-week returns.
+- NVDA (NVIDIA) lies between the two.
+
+
+(e) VaR and CVaR under independence assumption (Monte Carlo Simulation, two-week returns)
+
+- Monte Carlo VaR (5%): -0.0491
+- Monte Carlo CVaR (5%): -0.0679
+
+Conclusion for (e):
+
+- The results under the independence assumption are almost identical to the historical VaR and CVaR.
+- This suggests that, for the given data and model, removing factor correlations had little impact on the portfolio risk metrics.
